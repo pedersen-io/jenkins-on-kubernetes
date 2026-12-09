@@ -12,6 +12,14 @@ RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - && \
     npm cache clean --force && \
     rm -rf /var/lib/apt/lists/*
 
+ENV NVM_DIR=/home/jenkins/.nvm
+RUN curl -fsSL -o /tmp/nvm-install.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh && \
+    PROFILE=/dev/null bash /tmp/nvm-install.sh && \
+    chown -R jenkins:jenkins "$NVM_DIR" && \
+    printf 'export NVM_DIR="/home/jenkins/.nvm"\n[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"\n' > /etc/profile.d/nvm.sh && \
+    rm -f /tmp/nvm-install.sh
+ENV BASH_ENV=/etc/profile.d/nvm.sh
+
 # chrome-headless-shell: headless-only Chrome for Testing build, no full browser/GUI stack
 RUN apt-get update -qq && \
     apt-get install -qqy --no-install-recommends \
