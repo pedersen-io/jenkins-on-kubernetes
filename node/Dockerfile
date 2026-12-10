@@ -13,7 +13,8 @@ RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - && \
     rm -rf /var/lib/apt/lists/*
 
 ENV NVM_DIR=/home/jenkins/.nvm
-RUN curl -fsSL -o /tmp/nvm-install.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh && \
+RUN mkdir -p "$NVM_DIR" && \
+    curl -fsSL -o /tmp/nvm-install.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh && \
     PROFILE=/dev/null bash /tmp/nvm-install.sh && \
     chown -R jenkins:jenkins "$NVM_DIR" && \
     printf 'export NVM_DIR="/home/jenkins/.nvm"\n[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"\n' > /etc/profile.d/nvm.sh && \
