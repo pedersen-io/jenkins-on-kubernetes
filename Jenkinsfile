@@ -2,14 +2,15 @@ def scanImage(String imageName) {
     sh "make scan-image IMAGE_NAME='${imageName}'"
     archiveArtifacts artifacts: '.trivy/reports/*.json, .trivy/reports/*.txt', fingerprint: true, allowEmptyArchive: true
 
-    sh """
-        set -eu
-        mkdir -p .trivy/sbom .trivy/digests
-        IMAGE_NAME='${imageName}'
-        SAFE_NAME="$(printf '%s' "$IMAGE_NAME" | tr '/' '-')"
-        trivy image --format cyclonedx --output ".trivy/sbom/\${SAFE_NAME}.cdx.json" "\${IMAGE_NAME}:latest" || true
-        docker image inspect --format='{{index .RepoDigests 0}}' "\${IMAGE_NAME}:latest" > ".trivy/digests/\${SAFE_NAME}.digest.txt" || true
-    """
+    withEnv(["TRIVY_IMAGE_NAME=${imageName}"]) {
+        sh '''
+            set -eu
+            mkdir -p .trivy/sbom .trivy/digests
+            SAFE_NAME="$(printf '%s' "$TRIVY_IMAGE_NAME" | tr '/' '-')"
+            trivy image --format cyclonedx --output ".trivy/sbom/${SAFE_NAME}.cdx.json" "${TRIVY_IMAGE_NAME}:latest" || true
+            docker image inspect --format='{{index .RepoDigests 0}}' "${TRIVY_IMAGE_NAME}:latest" > ".trivy/digests/${SAFE_NAME}.digest.txt" || true
+        '''
+    }
     archiveArtifacts artifacts: '.trivy/sbom/*.cdx.json, .trivy/digests/*.digest.txt', fingerprint: true, allowEmptyArchive: true
 }
 
