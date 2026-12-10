@@ -24,8 +24,8 @@ def aggregateSecurityArtifacts() {
         set -eu
         mkdir -p .trivy/aggregate/sbom .trivy/aggregate/digests
 
-        find . -type f -path '*/.trivy/sbom/*.cdx.json' -exec cp {} .trivy/aggregate/sbom/ \; || true
-        find . -type f -path '*/.trivy/digests/*.digest.txt' -exec cp {} .trivy/aggregate/digests/ \; || true
+        find . -type f -path '*/.trivy/sbom/*.cdx.json' -exec cp {} .trivy/aggregate/sbom/ + || true
+        find . -type f -path '*/.trivy/digests/*.digest.txt' -exec cp {} .trivy/aggregate/digests/ + || true
     '''
     archiveArtifacts artifacts: '.trivy/aggregate/sbom/*.cdx.json, .trivy/aggregate/digests/*.digest.txt', fingerprint: true, allowEmptyArchive: true
 }
