@@ -10,6 +10,7 @@ def cleanupDockerArtifacts(String imageName) {
             fi
 
             docker image prune -af >/dev/null 2>&1
+            exit 0
         '''
     }
 }
@@ -73,6 +74,7 @@ pipeline {
                     docker network prune -f >/dev/null 2>&1
                     docker builder prune -af >/dev/null 2>&1
                     docker image prune -af >/dev/null 2>&1
+                    exit 0
                 '''
             }
         }
