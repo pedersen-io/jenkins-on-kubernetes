@@ -9,7 +9,7 @@ def cleanupDockerArtifacts(String imageName) {
                 docker rmi -f "${TRIVY_IMAGE_NAME}:latest" "${TRIVY_IMAGE_NAME}:${SHA}" >/dev/null 2>&1
             fi
 
-            docker image prune -af >/dev/null 2>&1
+            docker image prune -f >/dev/null 2>&1
             exit 0
         '''
     }
@@ -209,7 +209,7 @@ pipeline {
     }
     post {
         always {
-            sh 'docker builder prune -af >/dev/null 2>&1 || true; docker image prune -af >/dev/null 2>&1 || true'
+            sh 'docker builder prune -af >/dev/null 2>&1 || true; docker image prune -f >/dev/null 2>&1 || true'
         }
     }
 }
