@@ -15,13 +15,13 @@ RUN apt-get update -qq && \
     rm -rf /var/lib/apt/lists/*
 
 # Install kubectl, add jenkins to docker group, and install Helm
-RUN curl -fsSL -o /tmp/kubectl \
-        "https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" && \
+RUN curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL -o /tmp/kubectl \
+        "https://dl.k8s.io/release/$(curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" && \
     install -o root -g root -m 0755 /tmp/kubectl /usr/local/bin/kubectl && \
     rm -f /tmp/kubectl && \
     groupadd -f docker && \
     usermod -aG docker jenkins && \
-    curl -fsSL -o /tmp/get_helm.sh \
+    curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL -o /tmp/get_helm.sh \
         https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 && \
     chmod 700 /tmp/get_helm.sh && \
     /tmp/get_helm.sh && \
